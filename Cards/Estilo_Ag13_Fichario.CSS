@@ -1,0 +1,53 @@
+body { /* Aqui eu incio o comando em CSS indicando as definições que quero no corpo do site*/
+    margin: 0;  /* Remove a margem padrão que os navegadores colocam no body. 
+    Ajuda a evitar espaços indesejados nas bordas da página.
+    Eu tinha feito sem, porém a página ficou com uma borda branca, dai perguntei ao chat gpt como resolver isso, cosnegui enteder e aplicar essa resolução.*/
+    font-family: Arial, sans-serif; /* Define a fonte padrão do texto do site. E eu descobri por acaso, tentando editar outro elemento,a cabei clicando em fonte.  */
+    background-color: #310101; /* Define a cor de fundo do site, para isso eu escolhi um vermelho bem escuro (quase vinho ou bordô).*/
+    text-align: center; /* Alinha todo o texto dentro do body ao centro, por padrão.Isso afeta, parágrafos, etc., a não ser que outro estilo sobrescreva. */
+} /* o fechamento da chave indica o Fim das especificações de CSS para o Body*/
+
+.container { /* Seletor de classe para trabalhar o container */
+    /*Esse trecho define o estilo do container que organiza as caixinhas do site. 
+    Aqui eu tive dificuldades, e precisei assitir bastante videos sobre. 
+    Sem a classe container, os box ficavam desalinhados, tunultuados um no outro.*/
+    display: flex; /* Ativa o Flexbox, que é uma forma moderna de organizar elementos em linha ou coluna
+    Isso transforma os elementos "filhos do container", ou seja, como se o container fosse uma caixa grande e os boxes mini caixas que podem ficar melhor organizadas dentro dele
+    Isso foi oque deixou as minhas colunas alinhadas lado a lado.*/
+    justify-content: space-between; /* Define o espaçamento horizontal entre as box
+    Com space-between, o primeiro .box vai para a esquerda, o último para a direita, e os outros ficam espalhados igualmente no meio.*/
+    align-items: flex-start; /* Controla o alinhamento vertical das .box (no eixo Y).
+    flex-start significa que todas começam alinhadas pelo topo.
+    Se algumas .box tiverem mais conteúdo que outras, elas ainda vão alinhar pelo topo, e não pelo meio ou embaixo.
+    Nesse elemento eu precisei pesquisar na internet, pois na minha primeira formatação do CSS, algumas caixinha ficaram esticadas os conteúdos ficaram espalhados.  */ 
+    padding: 20px; /* Ele adiciona espaço interno nas bordas dentro do container. Ou seja, afasta o conteúdo das .box das laterais internas do container
+    Esse foi outro elemento que  precisei estudar enteder melhor, por fim, fui ajustando o valor até achar algo que fizasse bom aos meus olhose.
+    no codigo anterior, sem o jauste padding, meu conteudo ocupou a tela inteira, ficou esquisito.*/
+} /* Fim das especificações de CSS para o container*/
+
+.box { /* Seletor de classe, para trabalahr a classe box*/ 
+    flex: 1; /* o flexbox já foi ativado anteriormente no display em container, porém para que as caixas fiquem organizadas lado a lado, é necessário inidicar como essa informação deve ser organizada. 
+    Diz que cada .box deve ocupar espaço igual dentro do container flexível.
+    No caso do flex:1, as caixas vão se expandir ou encolher para preencher o espaço disponível, respeitando o max-width*/
+    max-width: 18%; /*  Mesmo com flex: 1, a .box não vai ultrapassar esse tamanho, o que ajuda a manter o layout organizado com várias caixas lado a lado. 
+    Diferentemente do width, o max-width servve ara limitar a largura de imagens, caixas, ou seções sem forçar um tamanho fixo.  
+    Nesse eu usei 18% porque se tratam de 5 caixas, para chegar nesse valor, eu dividi 100% por 5 (quantidade de caixas), subtrai 2 de margem para cada caixinha, deu 18*/
+    background-color: #5e1313; /* Cor de fundo da flex box*/
+    padding: 15px; /*Segui o mesmo raciocínio do container. é o espaço interno entre a borda da .box e o conteúdo dela.
+    Nesse usei padding: 15px, para criar um espaçamento de 15 pixels em todos os lados dentro da caixa.*/
+}
+
+.box img { /* Esse seletor indica que todas as imagens (img) dentro de elementos com a classe .box terão as regras abaixo aplicadas. */
+    width: 100%; /* Define que a imagem deve ter a largura igual a 100% da largura do seu elemento pai.
+    Ou seja, para que a imagem sempre preencha toda a largura da caixa onde está, sem ultrapassar nem ficar menor. */
+    height: auto; /* O Height autou, ou altura automatica, diz para o navegador que a altura da imagem deve ser calculada automaticamente com base na largura e na proporção natural da imagem.*/
+
+}
+
+.h2, h1 { /* seletor das classes h2 e h1 para definir as seguintes características:*/
+    color: darkgoldenrod; /* comando color definiu para definir a cor dourada para as h1 e h2*/
+}
+p, figcaption, a { /* Seletor dos elementos figcapition, p e a para definir as seguintes características:*/
+    color: beige; /*comando color definiu para definir a cor bege para os elementos selecionados*/
+
+}

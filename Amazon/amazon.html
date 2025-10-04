@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minha Loja Online</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+  <style>
+    .descricao-produto { display: none; }
+    .descricao-produto.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <!-- Barra de navegação -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">Minha Loja</a>
+      <div class="d-flex align-items-center text-white me-3">
+        <i class="bi bi-geo-alt-fill me-1"></i>
+        <span>Enviar para Sicrano da Silva</span>
+      </div>
+      <div class="d-flex">
+        <a href="#" class="btn btn-outline-light me-2">Ofertas</a>
+        <a href="#" class="btn btn-outline-light me-2">Categorias</a>
+        <a href="#" class="btn btn-outline-light me-2">Ajuda</a>
+        <a href="#" class="btn btn-warning">Login</a>
+      </div>
+      <form class="d-flex flex-grow-1 mx-3" role="search">
+        <input class="form-control me-2" type="search" placeholder="Buscar produtos..." aria-label="Search">
+        <button class="btn btn-warning" type="submit">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
+      <a href="#" class="btn btn-outline-light position-relative">
+        <i class="bi bi-cart-fill"></i> Carrinho
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Menu de categorias -->
+  <div class="bg-light py-2">
+    <div class="container d-flex justify-content-around">
+      <a href="#" class="text-dark text-decoration-none">Eletrônicos</a>
+      <a href="#" class="text-dark text-decoration-none">Livros</a>
+      <a href="#" class="text-dark text-decoration-none">Moda</a>
+      <a href="#" class="text-dark text-decoration-none">Casa</a>
+      <a href="#" class="text-dark text-decoration-none">Brinquedos</a>
+    </div>
+  </div>
+
+  <!-- Carrossel de destaques -->
+  <div id="carouselExample" class="carousel slide mt-3" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="../Amazon/Imagens/Iphone17.jpg" class="d-block w-100" alt="Oferta 1" style="height: 150px; object-fit: contain; background-color: #0a0a0a;">
+      </div>
+      <div class="carousel-item">
+        <img src="../Amazon/Imagens/apple.jpg" class="d-block w-100" alt="Oferta 1" style="height: 150px; object-fit: contain; background-color: #fafafa;">
+      </div>
+            <div class="carousel-item">
+        <img src="../Amazon/Imagens/aspirador.jpg" class="d-block w-100" alt="Oferta 1" style="height: 150px; object-fit: contain; background-color: #000;">
+      </div>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+  </div>
+
+  <!-- Vitrine de produto -->
+  <div class="container mt-5">
+    <div class="row">
+      <!-- Carrossel de imagens -->
+      <div class="col-md-6">
+        <div id="produtoCarousel" class="carousel slide" data-bs-ride="carousel">
+          <div class="carousel-inner">
+            <div class="carousel-item active" data-index="0">
+              <img src="../Amazon/Imagens/casinha.jpg" class="d-block w-100" alt="Produto 1" style="height: 400px; object-fit: contain;">
+            </div>
+            <div class="carousel-item" data-index="1">
+              <img src="../Amazon/Imagens/racao.jpg" class="d-block w-100" alt="Produto 2" style="height: 400px; object-fit: contain;">
+            </div>
+            <div class="carousel-item" data-index="2">
+              <img src="../Amazon/Imagens/brinquedo.jpg" class="d-block w-100" alt="Produto 3" style="height: 400px; object-fit: contain;">
+            </div>
+          </div>
+          <button class="carousel-control-prev" type="button" data-bs-target="#produtoCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#produtoCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Descrição dinâmica -->
+      <div class="col-md-6">
+        <div id="descricaoProduto">
+          <!-- Produto 1 -->
+          <div class="descricao-produto active" data-index="0">
+            <h3>Casinha de Cachorro</h3>
+            <p>Casinha confortável e resistente para seu pet descansar com segurança.</p>
+            <p><strong>Preço:</strong> R$ 399,90</p>
+            <button class="btn btn-primary">Comprar agora</button>
+          </div>
+
+          <!-- Produto 2 -->
+          <div class="descricao-produto" data-index="1">
+            <h3>Ração Premium 10kg</h3>
+            <p>Alimento completo e balanceado para cães adultos. Rico em proteínas e vitaminas.</p>
+            <p><strong>Preço:</strong> R$ 149,90</p>
+            <button class="btn btn-primary">Comprar agora</button>
+          </div>
+
+          <!-- Produto 3 -->
+          <div class="descricao-produto" data-index="2">
+            <h3>Brinquedo Interativo Pet</h3>
+            <p>Estimula o raciocínio e mantém seu pet entretido por horas.</p>
+            <p><strong>Preço:</strong> R$ 59,90</p>
+            <button class="btn btn-primary">Comprar agora</button>
+          </div>
+        </div>
+
+        <!-- Avaliações -->
+        <div class="mt-5">
+          <h4>Avaliações dos clientes</h4>
+          <div class="mb-3">
+            <strong>⭐️⭐️⭐️⭐️☆</strong> — “Meu cachorro adorou a casinha!”<br>
+            <small>por João, em 02/10/2025</small>
+          </div>
+          <div class="mb-3">
+            <strong>⭐️⭐️⭐️☆☆</strong> — “A ração é boa, mas o saco veio rasgado.”<br>
+            <small>por Maria, em 01/10/2025</small>
+          </div>
+        </div>
+
+        <!-- Perguntas frequentes -->
+        <div class="mt-5">
+          <h4>Perguntas e respostas</h4>
+          <p><strong>P:</strong> A casinha é impermeável?<br>
+             <strong>R:</strong> Sim, ela possui cobertura resistente à água.</p>
+          <p><strong>P:</strong> A ração serve para filhotes?<br>
+             <strong>R:</strong> Não, ela é indicada para cães adultos.</p>
+        </div>
+
+        <!-- Especificações técnicas -->
+        <div class="mt-5">
+          <h4>Especificações técnicas</h4>
+          <ul>
+            <li>Material: Plástico resistente</li>
+            <li>Dimensões: 80cm x 60cm x 70cm</li>
+            <li>Cor: Azul ou Vermelha</li>
+            <li>Indicação: Cães de pequeno e médio porte</li>
+          </ul>
+        </div>
+
+        <!-- Produtos relacionados -->
+        <div class="mt-5">
+          <h4>Clientes também compraram</h4>
+          <div class="row">
+            <div class="col-md-4">
+              <div class="card">
+                <img src="../Amazon/Imagens/tapete.jpg" class="card-img-top" alt="Tapete">
+                <div class="card-body">
+                  <h6 class="card-title">Tapete Higiênico Pet</h6>
+                  <p class="card-text">R$ 39,90</p>
+                  <a href="#" class="btn btn-sm btn-outline-primary">
+                                      </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card">
+                <img src="../Amazon/Imagens/comedouro.jpg" class="card-img-top" alt="Comedouro">
+                <div class="card-body">
+                  <h6 class="card-title">Comedouro Automático</h6>
+                  <p class="card-text">R$ 89,90</p>
+                  <a href="#" class="btn btn-sm btn-outline-primary">Ver mais</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="card">
+                <img src="../Amazon/Imagens/coleira.jpg" class="card-img-top" alt="Coleira">
+                <div class="card-body">
+                  <h6 class="card-title">Coleira com LED Noturno</h6>
+                  <p class="card-text">R$ 29,90</p>
+                  <a href="#" class="btn btn-sm btn-outline-primary">Ver mais</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div> <!-- Fim dos produtos relacionados -->
+      </div> <!-- Fim da coluna direita -->
+    </div> <!-- Fim da row -->
+  </div> <!-- Fim do container -->
+
+  <!-- Rodapé -->
+  <footer class="bg-dark text-white text-center py-4 mt-5">
+    <p>&copy; 2025 Minha Loja. Atendimento | Termos | Privacidade</p>
+  </footer>
+
+  <!-- Script para sincronizar descrição com carrossel -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const carousel = document.getElementById('produtoCarousel');
+    const descricaoProdutos = document.querySelectorAll('.descricao-produto');
+
+    carousel.addEventListener('slid.bs.carousel', function () {
+      const activeItem = carousel.querySelector('.carousel-item.active');
+      const index = activeItem.getAttribute('data-index');
+
+      descricaoProdutos.forEach(desc => {
+        desc.classList.remove('active');
+        if (desc.getAttribute('data-index') === index) {
+          desc.classList.add('active');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

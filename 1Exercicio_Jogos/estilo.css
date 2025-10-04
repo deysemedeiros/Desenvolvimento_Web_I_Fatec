@@ -1,0 +1,28 @@
+table {
+      width: 60%;
+      border-collapse: collapse;
+      margin: 20px auto;
+    }
+th, td {
+      border: 1px solid #333;
+      padding: 10px;
+      text-align: center;
+    }
+th {
+      background-color: #f2f2f2;
+    }
+figure {
+    
+    display: flex;
+    justify-content: center;
+    margin: 20px auto;
+
+}
+body {
+      background-color: rgb(205, 236, 255);
+}
+h1 {
+      text-align: center;
+      text-decoration-color:black;
+
+    }
