@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tarefas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 10px;
+        }
+        h1 { text-align: center; }
+        input, select, button { padding: 5px; margin: 5px 0; }
+        .filtro-container { margin-top: 10px; }
+        .categoria-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+        .quadro {
+            flex: 1 1 30%;
+            min-width: 250px;
+            border-radius: 10px;
+            padding: 10px;
+        }
+        .quadro h2 { text-align: center; color: white; margin-bottom: 10px; }
+        ul { list-style: none; padding: 0; }
+        li {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px;
+            margin-bottom: 5px;
+            border-radius: 5px;
+            color: white;
+        }
+        .Faculdade { background-color: #4CAF50; }
+        .Casa { background-color: #2196F3; }
+        .Trabalho { background-color: #FF9800; }
+        .Outro { background-color: #9C27B0; }
+        .completed { text-decoration: line-through; color: #eee; opacity: 0.7; }
+        .statusBtn, .removerBtn { 
+            margin-left: 5px; 
+            background: #fff; 
+            color: black; 
+            border: none; 
+            padding: 2px 5px; 
+            border-radius: 3px; 
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>Lista de Tarefas - 3 Colunas</h1>
+
+<!-- CONTADOR DE TAREFAS -->
+<h3 id="contadorTarefas">Total de tarefas: 0 / 10</h3>
+
+<!-- Formulário -->
+<input type="text" id="novaTarefa" placeholder="Digite sua tarefa">
+<select id="categoria">
+    <option value="Faculdade">Faculdade</option>
+    <option value="Casa">Casa</option>
+    <option value="Trabalho">Trabalho</option>
+    <option value="Outro">Outro</option>
+</select>
+<button id="adicionarBtn">Adicionar</button>
+
+<!-- Filtro -->
+<div class="filtro-container">
+    <label>Filtrar categoria:</label>
+    <select id="filtroCategoria">
+        <option value="Todas">Todas</option>
+        <option value="Faculdade">Faculdade</option>
+        <option value="Casa">Casa</option>
+        <option value="Trabalho">Trabalho</option>
+        <option value="Outro">Outro</option>
+    </select>
+</div>
+
+<!-- Quadros por categoria -->
+<div class="categoria-container">
+    <div class="quadro" id="faculdadeQuadro">
+        <h2>Faculdade</h2>
+        <ul id="faculdadeLista"></ul>
+    </div>
+    <div class="quadro" id="casaQuadro">
+        <h2>Casa</h2>
+        <ul id="casaLista"></ul>
+    </div>
+    <div class="quadro" id="trabalhoQuadro">
+        <h2>Trabalho</h2>
+        <ul id="trabalhoLista"></ul>
+    </div>
+    <div class="quadro" id="outroQuadro">
+        <h2>Outro</h2>
+        <ul id="outroLista"></ul>
+    </div>
+</div>
+
+<script>
+    const tarefaInput = document.getElementById("novaTarefa");
+    const categoriaSelect = document.getElementById("categoria");
+    const adicionarBtn = document.getElementById("adicionarBtn");
+    const filtroCategoria = document.getElementById("filtroCategoria");
+    const contadorTarefas = document.getElementById("contadorTarefas");
+
+    const listas = {
+        "Faculdade": document.getElementById("faculdadeLista"),
+        "Casa": document.getElementById("casaLista"),
+        "Trabalho": document.getElementById("trabalhoLista"),
+        "Outro": document.getElementById("outroLista")
+    };
+
+    let tarefas = [];
+
+    function atualizarContador() {
+        contadorTarefas.textContent = `Total de tarefas: ${tarefas.length} / 10`;
+    }
+
+    function criarTarefaElement(tarefaObj, index) {
+        const li = document.createElement("li");
+        li.classList.add(tarefaObj.categoria);
+
+        const texto = document.createElement("span");
+        texto.innerText = tarefaObj.texto;
+        if (tarefaObj.status === "Concluída") texto.classList.add("completed");
+
+        const statusBtn = document.createElement("button");
+        statusBtn.innerText = tarefaObj.status === "Pendente" ? "Concluída" : "Pendente";
+        statusBtn.classList.add("statusBtn");
+        statusBtn.addEventListener("click", () => {
+            tarefaObj.status = tarefaObj.status === "Pendente" ? "Concluída" : "Pendente";
+            renderizarTarefas();
+        });
+
+        const removerBtn = document.createElement("button");
+        removerBtn.innerText = "Remover";
+        removerBtn.classList.add("removerBtn");
+        removerBtn.addEventListener("click", () => {
+            tarefas.splice(index, 1);
+            renderizarTarefas();
+        });
+
+        li.appendChild(texto);
+        li.appendChild(statusBtn);
+        li.appendChild(removerBtn);
+
+        return li;
+    }
+
+    function renderizarTarefas() {
+        const filtro = filtroCategoria.value;
+        Object.values(listas).forEach(ul => ul.innerHTML = "");
+        tarefas.forEach((tarefa, index) => {
+            if (filtro === "Todas" || tarefa.categoria === filtro) {
+                const li = criarTarefaElement(tarefa, index);
+                listas[tarefa.categoria].appendChild(li);
+            }
+        });
+
+        atualizarContador();
+    }
+
+    adicionarBtn.addEventListener("click", () => {
+
+        if (tarefas.length >= 10) {
+            return alert("Limite de 10 tarefas atingido! Remova alguma para adicionar novas.");
+        }
+
+        const texto = tarefaInput.value.trim();
+        const categoria = categoriaSelect.value;
+        if (texto === "") return alert("Digite uma tarefa!");
+
+        tarefas.push({ texto, categoria, status: "Pendente" });
+        tarefaInput.value = "";
+        renderizarTarefas();
+    });
+
+    filtroCategoria.addEventListener("change", renderizarTarefas);
+</script>
+
+</body>
+</html>
